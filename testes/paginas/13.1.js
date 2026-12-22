@@ -1,0 +1,1 @@
+diz("Boyle LJ",TB,3.418,.01);diz("B*(1)",Bs(1),-2.538,.01);diz("B*(5)",Bs(5),.2433,.003);T.set(TB*120);await z(400);diz("objetivo",feitos(),1);diz("argônio a 300 K",BB(2.5)*b0(),-15.6,2);T.set(200)
