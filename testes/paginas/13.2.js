@@ -1,0 +1,1 @@
+dP.set(.2);for(let i=0;i<50;i++)await z(500);let a=0;for(let i=0;i<20;i++){await z(200);a+=wD/20}diz("van t Hoff: V = nkT/P",a,60*KT/.2,.22);diz("solvente iguala",nE*KT/wE,(W-nE)*KT/wD,.12);dP.set(.6);for(let i=0;i<24&&!feitos();i++)await z(500);diz("objetivo (reversa)",feitos(),1)
