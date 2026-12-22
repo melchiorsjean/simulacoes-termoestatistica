@@ -121,8 +121,8 @@ const K = (() => {
     g.strokeStyle = cor.fraco; g.lineWidth = 1.2; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + h); g.lineTo(x + w, y + h); g.stroke();
     g.lineWidth = 1;
     if (!semX) { const [ms, cs] = logX ? [logX, null] : marcas(...xr, w < 260 ? 4 : 6); for (const v of ms) { g.beginPath(); g.moveTo(X(v), y + h); g.lineTo(X(v), y + h + 5); g.stroke(); txt(g, logX ? v.toLocaleString('pt-BR') : num(v, cs), X(v), y + h + 15, {tam: tam - 1, cor: cor.fraco, al: 'center'}); } }
-    if (!semY) { const [ms, cs] = logY ? [logY, 0] : marcas(...yr, h < 200 ? 4 : 6); for (const v of ms) { g.beginPath(); g.moveTo(x, Y(v)); g.lineTo(x - 5, Y(v)); g.stroke(); txt(g, num(v, cs), x - 9, Y(v), {tam: tam - 1, cor: cor.fraco, al: 'right'}); } }
-    txt(g, rx, x + w, y + h + (semX ? 16 : 34), {tam: tam + 1, al: 'right'}); txt(g, ry, x + (titulo ? 0 : 8), y - 13, {tam: tam + 1});
+    if (!semY) { const [ms, cs] = logY ? [logY, 0] : marcas(...yr, h < 200 ? 4 : 6); for (const v of ms) { g.beginPath(); g.moveTo(x, Y(v)); g.lineTo(x - 5, Y(v)); g.stroke(); txt(g, logY ? v.toLocaleString('pt-BR', {maximumSignificantDigits: 3}) : num(v, cs), x - 9, Y(v), {tam: tam - 1, cor: cor.fraco, al: 'right'}); } }
+    if (rx) txt(g, rx, x + w, y + h + (semX ? 16 : 34), {tam: tam + 1, al: 'right'}); if (ry) txt(g, ry, x + (titulo ? 0 : 8), y - 13, {tam: tam + 1});
     const G = {X, Y, iX, iY, x, y, w, h, dentro: (px, py, m = 12) => px > x - m && px < x + w + m && py > y - m && py < y + h + m,
       recorta(f) { g.save(); g.beginPath(); g.rect(x, y - 1, w + 1, h + 2); g.clip(); f(); g.restore(); },
       curva(pts, c, larg = 2.5, {tr, op = 1, fecha} = {}) { G.recorta(() => { g.strokeStyle = c; g.lineWidth = larg; g.globalAlpha = op; if (tr) g.setLineDash(tr); g.beginPath(); let sobe = true;
