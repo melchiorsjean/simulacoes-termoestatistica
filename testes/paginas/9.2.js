@@ -1,0 +1,1 @@
+modo.set("i");await z(300);const a=g0.U();await z(4000);diz("energia conservada",g0.U()/N,a/N,.01);modo.set("b");Tb.set(.9);for(let i=0;i<24&&!viuV;i++)await z(500);diz("evaporou",viuV,true);diz("T do banho",Tm,.9,.09);Tb.set(.38);for(let i=0;i<50&&liq<.5;i++)await z(500);diz("condensou",liq>.5,true);await z(300);diz("objetivo",feitos(),1)
