@@ -1,0 +1,1 @@
+Nb.set(2);Mb.set(2);T.set(200);await z(300);diz("contagens",ens.map(e=>e.n).join(),"4,1,3");diz("bósons juntos",ens[2].jun,2/3,.003);diz("clássicas juntas",ens[0].jun,.5,.003);clica("Orbitais de sobra");await z(400);diz("objetivo",feitos(),1);Nb.set(3);Mb.set(6);T.set(.1);await z(300);diz("férmions no zero",ens[1].U,3,.001);diz("C(6,3), C(8,3)",ens[1].n+ens[2].n,20+56);T.set(3)
