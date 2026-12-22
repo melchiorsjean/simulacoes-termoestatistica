@@ -1,0 +1,1 @@
+await z(200);diz("banho de 1: plano",ex[0],ex[3],1e-9);vel.set(20000);await z(2500);diz("contagem plana",his[2]/tot,1/(Q+1),.02);clica("Banho de 500");lg.set(true);vel.set(20000);await z(7000);diz("P(0)",his[0]/tot,ex[0],.03);diz("Boltzmann",ex[1]/bo[1],1,.02);diz("objetivo",feitos(),1)
