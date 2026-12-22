@@ -1,0 +1,46 @@
+@import url("fonte.css");
+:root{--fundo:#0F1318;--caixa:#171D24;--borda:#2B343E;--texto:#E8E6E1;--fraco:#98A1AB;--azul:#5BA8F5;--laranja:#F58B4C;--amarelo:#FFD84D;--verde:#6FCF97;--lilas:#C792EA}
+:root[data-tema=claro]{--fundo:#FBFAF6;--caixa:#F0EEE7;--borda:#CFCBC0;--texto:#1D2126;--fraco:#5B636C;--azul:#1C68BC;--laranja:#BD4E12;--amarelo:#8F6A00;--verde:#1F7A48;--lilas:#7B3FA8}
+*{box-sizing:border-box}
+html{color-scheme:dark}html[data-tema=claro]{color-scheme:light}
+body{margin:0;background:var(--fundo);color:var(--texto);font:17px/1.5 Pagella,"Palatino Linotype",Palatino,Georgia,serif}
+main{width:min(1180px,100%);margin:0 auto;padding:14px 20px 48px}
+a{color:var(--azul)}
+.topo{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:.92rem;color:var(--fraco)}
+.topo div{display:flex;gap:8px;flex-wrap:wrap}
+h1{font-size:1.7rem;font-weight:700;margin:10px 0 2px;line-height:1.2}
+.pergunta{font-size:1.2rem;font-style:italic;color:var(--amarelo);margin:0 0 10px;max-width:100ch}
+canvas{display:block;width:100%}
+canvas.pega{touch-action:none;cursor:crosshair}
+button,select{font:inherit;font-size:.95rem;color:var(--texto);background:var(--caixa);border:1px solid var(--borda);border-radius:8px;padding:6px 14px;min-height:38px;cursor:pointer}
+button:hover,select:hover{border-color:var(--fraco)}
+button[aria-pressed=true]{border-color:var(--amarelo);color:var(--amarelo)}
+:focus-visible{outline:2px solid var(--amarelo);outline-offset:3px}
+.controles{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;margin:14px 0 4px}
+.ctl{flex:1 1 230px;min-width:0}
+.ctl.curto{flex:0 1 auto;max-width:100%}
+.ctl label,.ctl .rot{display:flex;justify-content:space-between;gap:12px;font-size:.98rem}
+.ctl output{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.botoes{display:flex;gap:8px;flex-wrap:wrap}
+label.caixa{display:flex;gap:9px;align-items:center;justify-content:flex-start;cursor:pointer;min-height:38px}
+label.caixa input{width:19px;height:19px;accent-color:var(--amarelo);flex:none}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:12px;margin:12px 0 9px;border-radius:6px;background:var(--borda);cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--texto);border:4px solid var(--fundo);box-shadow:0 0 0 2px var(--texto)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--texto);border:4px solid var(--fundo);box-shadow:0 0 0 2px var(--texto)}
+.aviso{min-height:1.5em;margin:6px 0 0;color:var(--laranja)}
+.notas{display:grid;grid-template-columns:3fr 2fr;gap:18px 34px;margin-top:22px;border-top:1px solid var(--borda);padding-top:16px}
+.notas h2{font-size:1.05rem;margin:0 0 6px}
+.notas ul{margin:0 0 14px;padding-left:1.15em}.notas li{margin:.25em 0}
+.des{border:1px solid var(--borda);border-radius:10px;padding:10px 14px;margin:0 0 10px;background:var(--caixa)}
+.des p{margin:0 0 8px}.des .botoes{margin-bottom:4px}
+.des .resp{margin:8px 0 0}
+.des.feito{border-color:var(--verde)}
+.des .estado{color:var(--fraco);font-size:.95rem;margin:0}.des.feito .estado{color:var(--verde);font-weight:700}
+table.reg{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.97rem;margin:8px 0 0}
+table.reg th{font-weight:400;color:var(--fraco);text-align:right;padding:2px 14px}table.reg td{text-align:right;padding:2px 14px;border-top:1px solid var(--borda)}
+table.reg th:first-child,table.reg td:first-child{text-align:left;padding-left:0}
+.rolagem{overflow-x:auto}
+.cartoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;padding:0;list-style:none}
+.cartoes a{display:block;height:100%;padding:16px 18px;border:1px solid var(--borda);border-radius:12px;background:var(--caixa);color:inherit;text-decoration:none}
+.cartoes a:hover{border-color:var(--amarelo)}.cartoes b{display:block;font-size:1.15rem}.cartoes span{color:var(--fraco);font-size:.92rem}.cartoes i{display:block;margin-top:6px}
+@media(max-width:760px){.notas{grid-template-columns:1fr}main{padding:10px 12px 40px}h1{font-size:1.4rem}.pergunta{font-size:1.08rem}}

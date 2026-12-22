@@ -1,0 +1,41 @@
+const {num, cor, txt} = K, L0 = 2, L1 = 1, N = 600; let g0 = new Gas({N, L: L0, semente: 20250}), Sref = g0.S(), Uref = g0.U(), alvo = L0, parado = 1.5, banho = 0, rastro = [], ciclos = [], ini = null, ultimo = null, dens = new Float64Array(40);
+K.pagina({cod: '4.1', titulo: 'Depressa ou devagar', pergunta: 'Comprimir e devolver o êmbolo ao lugar deixa o gás como estava?',
+  secoes: 'Seções 4.1 a 4.3 (processos possíveis e impossíveis; quase-estáticos e reversíveis; tempos de relaxação).',
+  olhar: ['A velocidade do êmbolo é medida em relação à velocidade típica das moléculas no gás frio.', 'A curva verde é a adiabática reversível que passa pelo ponto de partida. Nesta escala, a distância vertical até ela é a entropia gerada, porque <i>c</i> = 1. Veja se o gás consegue voltar.', 'O perfil sob a câmara mostra a densidade. No êmbolo rápido, as moléculas se amontoam à frente dele.', 'Cada vai e vem completo marca um ponto no gráfico da direita. É você quem levanta a curva.'],
+  aprox: ['São 600 discos em duas dimensões. Um gás assim tem <i>c</i> = 1, e não 3/2, e a adiabática fica <i>T</i> ∝ 1/<i>A</i>, com uma pequena correção pelo tamanho dos discos.', 'A entropia mostrada é a do equilíbrio que o gás atingiria se o êmbolo parasse naquele instante. Durante o movimento rápido, o gás não tem uma temperatura única.', 'As paredes são adiabáticas. O “banho” iguala a temperatura diretamente, sem simular o contato.'],
+  desafios: [{p: 'Comprima e devolva o êmbolo ao lugar, bem depressa. Comparado ao início, o gás termina:', op: ['mais frio', 'igual', 'mais quente'], certa: 2, exp: 'O volume voltou, a temperatura não. Na ida, o êmbolo bate em moléculas amontoadas e trabalha mais do que o necessário; na volta, foge delas e recebe de volta menos. A diferença ficou no gás como energia, e a entropia subiu. Nenhum movimento do êmbolo a faz descer de novo.'},
+    {p: 'Com o gás comprimido, puxe o êmbolo na velocidade máxima. Em relação à expansão lenta, o gás esfria:', op: ['mais', 'o mesmo', 'menos, quase nada'], certa: 2, exp: 'O êmbolo foge mais depressa do que as moléculas, que não chegam a empurrá-lo. Sem trabalho, a energia não muda, e a temperatura também não: é a expansão livre. O volume dobrou, e a entropia cresceu cerca de ln 2 por molécula, em unidades de <i>k</i><sub>B</sub>.'},
+    {p: '<b>Objetivo:</b> complete um vai e vem que gere menos de 0,03 <i>k</i><sub>B</sub> por molécula.', meta: () => ciclos.some(c => c.dS < .03), exp: '“Devagar” quer dizer lento em comparação com o tempo que o gás leva para se reorganizar, aproximadamente o tamanho da câmara dividido pela velocidade das moléculas. A reversibilidade é o limite dessa sequência de ciclos cada vez mais lentos.'}]});
+const vel = K.barra({id: 'u', rot: 'Velocidade do êmbolo ÷ velocidade típica das moléculas', min: .05, max: 5, val: 1, log: true, fmt: v => num(v, 2)});
+const auto = K.caixa({id: 'auto', rot: 'Vai e vem contínuo', val: true, aoMudar: () => { parado = .5; }});
+K.botoes(['Comprimir', () => { auto.set(false); alvo = L1; }], ['Expandir', () => { auto.set(false); alvo = L0; }], ['Encostar no banho (volta a T₀)', () => { banho = 1e-9; }], ['Apagar os pontos', () => { ciclos = []; }]);
+function passo(dt) {
+  let resta = 1.6 * dt; const T = g0.T();
+  if (banho) { banho += dt; g0.escala(Math.sqrt(1 + (1 / T - 1) * Math.min(1, 6 * dt))); if (banho > 1.2 && Math.abs(T - 1) < .003) { banho = 0; Sref = g0.S(); Uref = g0.U(); g0.W = 0; rastro = []; ini = null; } }
+  const andando = Math.abs(g0.xp - alvo) > 1e-9; g0.w = andando ? Math.sign(alvo - g0.xp) * vel.v : 0;
+  if (g0.w && !ini && Math.abs(g0.xp - L0) < 1e-6 && !banho) ini = {S: g0.S(), u: vel.v, foi: false};
+  if (ini && g0.w && Math.abs(vel.v / ini.u - 1) > .08) ini.u = NaN; if (banho && ini) ini.u = NaN;
+  while (resta > 0) { let h = Math.min(resta, .002 / Math.sqrt(Math.max(1, T))); resta -= h; if (g0.w && Math.abs(alvo - g0.xp) <= Math.abs(g0.w) * h) { h = Math.abs(alvo - g0.xp) / Math.abs(g0.w); g0.passo(h); g0.xp = alvo; g0.w = 0; parado = 2.2; if (ini && alvo === L1) ini.foi = true; } else g0.passo(h); }
+  if (!g0.w) { parado -= dt; if (parado <= 0) { if (ini?.foi && g0.xp === L0) { if (isFinite(ini.u)) { ultimo = {u: ini.u, dS: g0.S() - ini.S}; ciclos.push(ultimo); if (ciclos.length > 60) ciclos.shift(); } ini = null; } if (auto.v && !banho && g0.T() < 12) alvo = g0.xp === L0 ? L1 : L0; } }
+  document.getElementById('aviso').textContent = banho ? 'Em contato com o banho.' : g0.T() >= 12 ? 'O gás já está doze vezes mais quente do que no início. Encoste-o no banho para continuar.' : '';
+  const n = new Float64Array(40); for (let i = 0; i < N; i++) n[Math.min(39, g0.x[i] / L0 * 40 | 0)]++; for (let i = 0; i < 40; i++) dens[i] += (n[i] - dens[i]) * Math.min(1, dt * 12);
+  rastro.push([g0.A(), g0.T()]); if (rastro.length > 1500) rastro.shift();
+}
+K.tela({alt: 'Câmara com moléculas e êmbolo móvel; gráfico de temperatura por área; entropia gerada por ciclo', altura: L => L < 700 ? L * 2.05 : L * .53, desenhar(g, L, H) {
+  const col = L < 700, cw = col ? L - 30 : L * .56, e = cw / 2.15, x0 = 6, y0 = 8, w = e * L0, h = e * 1, xp = x0 + g0.xp * e, T = g0.T(), S = g0.S();
+  g.strokeStyle = cor.fraco; g.lineWidth = 4; g.beginPath(); g.moveTo(x0 + w + e * .12, y0); g.lineTo(x0, y0); g.lineTo(x0, y0 + h); g.lineTo(x0 + w + e * .12, y0 + h); g.stroke();
+  g.fillStyle = cor.texto; const R = Math.max(1.7, g0.r * e); g.beginPath(); for (let i = 0; i < N; i++) { const a = x0 + g0.x[i] * e, b = y0 + g0.y[i] * e; g.moveTo(a + R, b); g.arc(a, b, R, 0, 7); } g.fill();
+  g.fillStyle = cor.azul; g.fillRect(xp, y0 + 3, 12, h - 6); g.fillRect(xp + 12, y0 + h / 2 - 4, Math.max(0, x0 + w + e * .14 - xp - 12), 8);
+  // densidade
+  const yd = y0 + h + 12, hd = col ? 46 : 52; g.fillStyle = cor.azul; g.globalAlpha = .55; for (let i = 0; i < 40; i++) { const q = Math.min(1, dens[i] / 75) * hd; g.fillRect(x0 + i * w / 40, yd + hd - q, w / 40 - 1.5, q); } g.globalAlpha = 1; txt(g, 'densidade ao longo da câmara', x0 + w, yd + 8, {tam: 13, cor: cor.fraco, al: 'right'});
+  const yn = yd + hd + 24, gU = (g0.U() - Uref) / N, l = [['Temperatura', `*T* = ${num(T, 2)} *T*_0`], [col ? 'Trabalho' : 'Trabalho sobre o gás desde o banho', `${num(g0.W / N, 2, true)} *k*_B*T*_0 por molécula`], [col ? 'Entropia gerada' : 'Entropia gerada desde o banho', `${num(S - Sref, 2, true)} *k*_B por molécula`]];
+  l.forEach(([a, b], i) => { txt(g, a, x0, yn + i * 25, {tam: 15, cor: cor.fraco}); txt(g, b, x0 + w, yn + i * 25, {tam: 16, al: 'right', cor: i === 2 ? cor.amarelo : cor.texto, peso: 'bold'}); });
+  const gx = col ? 50 : cw + 66, gw = L - gx - 14, a1 = col ? yn + 104 : 30, ah = col ? H * .2 : H * .34;
+  const G = K.eixos(g, {x: gx, y: a1, w: gw, h: ah, xr: [.9, 2.1], yr: [.5, 40], logY: [1, 2, 5, 10, 20, 40], rx: 'área (relativa à comprimida)', ry: '*T* / *T*_0, em escala logarítmica'}), ad = s => Array.from({length: 40}, (_, i) => { const q = 1 + i / 39; return [q, g0.Tadiab(s, q)]; });
+  G.curva(rastro, cor.amarelo, 1.6, {op: .6}); G.curva(ad(Sref), cor.verde, 2.5); if (S - Sref > .03) G.curva(ad(S), cor.fraco, 1.5, {tr: [6, 5]}); G.ponto(g0.A(), T, cor.amarelo, 6, true);
+  txt(g, 'reversível, desde o início', G.X(1.99), G.Y(g0.Tadiab(Sref, 1.99)) + 13, {tam: 13, cor: cor.verde, al: 'right'}); if (S - Sref > .6) { const X = G.X(2.03), a = G.Y(g0.Tadiab(Sref, 2)), b = G.Y(g0.Tadiab(S, 2)); K.seta(g, X, a, X, b, cor.amarelo, 2); txt(g, 'Δ*S*', X - 7, (a + b) / 2, {tam: 15, cor: cor.amarelo, al: 'right'}); }
+  const a2 = a1 + ah + (col ? 78 : 80), bh = H - a2 - 42, sm = Math.max(1, ...ciclos.map(c => c.dS * 1.15)), Q = K.eixos(g, {x: gx, y: a2, w: gw, h: bh, xr: [.045, 5.5], yr: [0, sm], rx: 'velocidade do êmbolo', ry: col ? 'entropia gerada por vai e vem (*k*_B)' : 'entropia gerada em um vai e vem (*k*_B por molécula)', logX: [.05, .2, 1, 5]});
+  g.strokeStyle = cor.fraco; g.setLineDash([3, 5]); g.lineWidth = 1; g.beginPath(); g.moveTo(Q.X(vel.v), a2); g.lineTo(Q.X(vel.v), a2 + bh); g.stroke(); g.setLineDash([]);
+  for (const c of ciclos) Q.ponto(c.u, c.dS, cor.amarelo, 5, c === ultimo); if (!ciclos.length) txt(g, 'cada vai e vem completo marca um ponto aqui', gx + gw / 2, a2 + bh / 2, {tam: 14, cor: cor.fraco, al: 'center'});
+}});
+K.laco(passo);
