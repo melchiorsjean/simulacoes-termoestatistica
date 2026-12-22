@@ -1,0 +1,1 @@
+await z(300);diz("S(0)=ln4",Sl(0),Math.log(4),1e-9);const m=()=>{let a=0;for(let i=0;i<4000;i++){passo(.05);a+=comp()[0]/4000}return a};diz("L a 300",m(),exat(500/300),.02);T.set(300);await z(4200);T.set(880);await z(6500);diz("objetivo",feitos(),1);diz("L a 880",m(),exat(500/880),.02)
