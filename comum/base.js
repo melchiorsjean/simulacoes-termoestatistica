@@ -23,6 +23,7 @@ const K = (() => {
 
   // ---- página
   function pagina(d) {
+    const cat = typeof CATALOGO === 'undefined' ? [] : CATALOGO, eu = cat.find(p => p.cod === d.cod); if (eu) d = {titulo: eu.tit, pergunta: eu.perg, secoes: eu.sec + '.', ...d};
     document.title = d.titulo;
     const m = document.querySelector('main'), sim = document.getElementById('sim');
     const bt = (t, f, dica) => { const b = el('button', {type: 'button', textContent: t, title: dica}); b.onclick = () => f(b); return b; };
@@ -35,6 +36,8 @@ const K = (() => {
     const des = el('section', {}, el('h2', {textContent: 'Preveja, mexa, confira'}), ...d.desafios.map(desafio));
     m.append(el('div', {className: 'notas'}, des, el('section', {}, ...lista('O que olhar', d.olhar), ...lista('O que é aproximado aqui', d.aprox),
       el('p', {innerHTML: `<b>No livro:</b> ${d.secoes}`}))));
+    const pr = cat.filter(p => p.pronta || p === eu), i = pr.indexOf(eu), lig = (p, t) => p ? el('a', {href: `../${p.pasta}/${p.arq}.html`, textContent: t.replace('%', p.tit)}) : el('span');
+    if (eu) m.append(el('nav', {className: 'vizinhas'}, lig(pr[i - 1], '← %'), lig(pr[i + 1], '% →')), el('p', {className: 'credito', innerHTML: 'Jean Michael Melchiors · <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>: use e adapte citando a autoria, sempre de graça'}));
     addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT|BUTTON/.test(e.target.tagName)) return;
       if (e.code === 'Space') { e.preventDefault(); pausa.click(); } else if (e.key.toLowerCase() === 'f') cheia.click(); });
   }
@@ -114,7 +117,7 @@ const K = (() => {
     for (let x = Math.ceil(a / s - 1e-9) * s; x <= b + 1e-9 * s; x += s) v.push(Math.abs(x) < 1e-9 * s ? 0 : x); return [v, Math.max(0, -Math.floor(Math.log10(s) + 1e-9))]; }
   function eixos(g, {x, y, w, h, xr, yr, rx, ry, tam = 14, semX, semY, logX, logY, titulo}) {
     const lx = logX ? Math.log : q => q, X = v => x + (lx(v) - lx(xr[0])) / (lx(xr[1]) - lx(xr[0])) * w, ly = logY ? Math.log : q => q, Y = v => y + h - (ly(v) - ly(yr[0])) / (ly(yr[1]) - ly(yr[0])) * h;
-    const iX = p => { const f = (p - x) / w; return logX ? xr[0] * (xr[1] / xr[0]) ** f : xr[0] + f * (xr[1] - xr[0]); }, iY = p => yr[0] + (y + h - p) / h * (yr[1] - yr[0]);
+    const iX = p => { const f = (p - x) / w; return logX ? xr[0] * (xr[1] / xr[0]) ** f : xr[0] + f * (xr[1] - xr[0]); }, iY = p => { const f = (y + h - p) / h; return logY ? yr[0] * (yr[1] / yr[0]) ** f : yr[0] + f * (yr[1] - yr[0]); };
     g.strokeStyle = cor.fraco; g.lineWidth = 1.2; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + h); g.lineTo(x + w, y + h); g.stroke();
     g.lineWidth = 1;
     if (!semX) { const [ms, cs] = logX ? [logX, null] : marcas(...xr, w < 260 ? 4 : 6); for (const v of ms) { g.beginPath(); g.moveTo(X(v), y + h); g.lineTo(X(v), y + h + 5); g.stroke(); txt(g, logX ? v.toLocaleString('pt-BR') : num(v, cs), X(v), y + h + 15, {tam: tam - 1, cor: cor.fraco, al: 'center'}); } }
@@ -133,8 +136,43 @@ const K = (() => {
     g.strokeStyle = g.fillStyle = c; g.lineWidth = larg; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2 - ux * p, y2 - uy * p); g.stroke();
     g.beginPath(); g.moveTo(x2, y2); g.lineTo(x2 - ux * p - uy * p * .6, y2 - uy * p + ux * p * .6); g.lineTo(x2 - ux * p + uy * p * .6, y2 - uy * p - ux * p * .6); g.fill(); }
 
+  // ---- atalhos de composição
+  // painéis lado a lado no computador, empilhados no celular. ps: {w, hc, f(g, x, y, w, h, col), pega} ou {w, col: [{a, hc, f, pega}]}
+  function paineis({alt, h = 470, ps}) {
+    const GAP = 28, folhas = ps.flatMap(p => p.col || [p]), col = L => L < 760, hc = p => p.hc || 300;
+    const pos = L => { if (col(L)) { let y = 0; folhas.forEach(p => { p.r = [0, y, L, hc(p)]; y += hc(p) + 14; }); return y; }
+      const tot = ps.reduce((a, p) => a + p.w, 0), W = L - GAP * (ps.length - 1); let x = 0; for (const p of ps) { const w = W * p.w / tot; if (p.col) { const s = p.col.reduce((a, q) => a + q.a, 0); let y = 0; for (const q of p.col) { const hh = (h - 14 * (p.col.length - 1)) * q.a / s; q.r = [x, y, w, hh]; y += hh + 14; } } else p.r = [x, 0, w, h]; x += w + GAP; } return h; };
+    let quem = null; const acha = (x, y) => folhas.find(p => p.r && x >= p.r[0] && x <= p.r[0] + p.r[2] && y >= p.r[1] && y <= p.r[1] + p.r[3]);
+    return tela({alt, altura: pos, desenhar(g, L) { for (const p of folhas) { g.save(); p.f(g, ...p.r, col(L)); g.restore(); } },
+      pega: folhas.some(p => p.pega) ? {desce(x, y) { quem = acha(x, y); if (!quem?.pega || quem.pega.desce(x, y) === false) { quem = null; return false; } }, move(x, y) { quem?.pega.move(x, y); }, sobe() { quem?.pega.sobe?.(); quem = null; }} : null});
+  }
+  const graf = (g, x, y, w, h, o) => { const e = o.esq ?? (o.semY ? 18 : 54), b = o.semX ? 26 : 50; return eixos(g, {x: x + e, y: y + 30, w: w - e - (o.dir ?? 12), h: h - 30 - b, ...o}); };
+  // linhas "rótulo ........ valor"
+  function linhas(g, x, y, w, ls, dy = 26) { ls.forEach(([a, b, c], i) => { txt(g, a, x, y + i * dy, {tam: 15, cor: cor.fraco}); txt(g, b, x + w, y + i * dy, {tam: 16, al: 'right', cor: c || cor.texto, peso: 'bold'}); }); return y + ls.length * dy; }
+  // barra horizontal a partir do zero, com rótulo e valor
+  function medidor(g, x, y, w, rot, v, max, c, val, min = 0) { txt(g, rot, x, y, {tam: 15, cor: c}); txt(g, val, x + w, y, {tam: 15, al: 'right', peso: 'bold'}); g.fillStyle = cor.caixa; g.fillRect(x, y + 12, w, 14); const X = q => x + w * (Math.min(max, Math.max(min, q)) - min) / (max - min); g.fillStyle = c; g.fillRect(Math.min(X(0), X(v)), y + 12, Math.abs(X(v) - X(0)), 14); if (min < 0) { g.fillStyle = cor.fraco; g.fillRect(X(0) - .5, y + 9, 1.5, 20); } }
+  const linha = (g, x1, y1, x2, y2, c = cor.fraco, l = 1.5, tr) => { g.strokeStyle = c; g.lineWidth = l; g.setLineDash(tr || []); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); g.setLineDash([]); };
+  // moléculas ilustrativas: não têm dinâmica própria, só velocidade proporcional ao que a página pedir
+  function pontos(n, s = 1) { const r = () => (s = s * 16807 % 2147483647) / 2147483647; for (let i = 0; i < 9; i++) r(); const P = Array.from({length: n}, () => { const a = 6.2832 * r(), v = .5 + r(); return [r(), r(), v * Math.cos(a), v * Math.sin(a)]; });
+    return {P, passo(dt, v, w = 200, h = 200) { for (const p of P) { p[0] += p[2] * v * dt / w; p[1] += p[3] * v * dt / h; for (const k of [0, 1]) { if (p[k] < 0) { p[k] = Math.min(1, -p[k]); p[k + 2] = Math.abs(p[k + 2]); } else if (p[k] > 1) { p[k] = Math.max(0, 2 - p[k]); p[k + 2] = -Math.abs(p[k + 2]); } } } },
+      desenha(g, x, y, w, h, c, m = n, rr = 2.2) { if (w < 2 * rr || h < 2 * rr) return; g.fillStyle = c; g.beginPath(); for (let i = 0; i < Math.min(n, m); i++) { const X = x + rr + P[i][0] * (w - 2 * rr), Y = y + rr + P[i][1] * (h - 2 * rr); g.moveTo(X + rr, Y); g.arc(X, Y, rr, 0, 7); } g.fill(); }}; }
+  const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), mistura = (a, b, f) => { a = hex(a); b = hex(b); f = Math.min(1, Math.max(0, f)); return `rgb(${a.map((q, i) => Math.round(q + (b[i] - q) * f))})`; };
+  // mapa de cores com curvas de nível de f(x, y) sobre os eixos G; recalculado só quando a chave muda
+  const mapas = new Map();
+  function mapa(g, G, f, {id = 'm', chave = '', xr, yr, n = 64, niveis = 12, c = cor.azul, forca = .6, lo, hi}) { const k = chave + cor.fundo; let m = mapas.get(id);
+    if (m?.k !== k) { const v = new Float64Array((n + 1) * (n + 1)); let a = Infinity, b = -Infinity; for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) { const q = v[j * (n + 1) + i] = f(xr[0] + (xr[1] - xr[0]) * i / n, yr[0] + (yr[1] - yr[0]) * j / n); if (isFinite(q)) { a = Math.min(a, q); b = Math.max(b, q); } }
+      a = lo ?? a; b = hi ?? b; const cv = m?.cv || document.createElement('canvas'); cv.width = cv.height = n + 1; const q = cv.getContext('2d'), im = q.createImageData(n + 1, n + 1), c0 = hex(cor.fundo), c1 = hex(c);
+      for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) { const z = v[j * (n + 1) + i], o = ((n - j) * (n + 1) + i) * 4, u = isFinite(z) ? forca * Math.min(1, Math.max(0, (z - a) / (b - a || 1))) : 0; for (let p = 0; p < 3; p++) im.data[o + p] = c0[p] + (c1[p] - c0[p]) * u; im.data[o + 3] = 255; } q.putImageData(im, 0, 0);
+      const seg = []; for (let l = 1; l < niveis; l++) { const z = a + (b - a) * l / niveis; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const p = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]], w = p.map(([a, b]) => v[b * (n + 1) + a]), x = []; if (w.some(q => !isFinite(q))) continue; for (let e = 0; e < 4; e++) { const r = (e + 1) % 4; if ((w[e] > z) !== (w[r] > z)) { const t = (z - w[e]) / (w[r] - w[e]); x.push([p[e][0] + t * (p[r][0] - p[e][0]), p[e][1] + t * (p[r][1] - p[e][1])]); } } for (let e = 0; e + 1 < x.length; e += 2) seg.push(x[e], x[e + 1]); } }
+      m = {k, cv, seg, n}; mapas.set(id, m); }
+    const X = i => G.X(xr[0] + (xr[1] - xr[0]) * i / n), Y = j => G.Y(yr[0] + (yr[1] - yr[0]) * j / n); G.recorta(() => { g.imageSmoothingEnabled = true; const px = (X(n) - X(0)) / n, py = (Y(0) - Y(n)) / n; g.drawImage(m.cv, X(0) - px / 2, Y(n) - py / 2, X(n) - X(0) + px, Y(0) - Y(n) + py); g.strokeStyle = cor.fraco; g.globalAlpha = .45; g.lineWidth = 1; g.beginPath(); for (let i = 0; i < m.seg.length; i += 2) { g.moveTo(X(m.seg[i][0]), Y(m.seg[i][1])); g.lineTo(X(m.seg[i + 1][0]), Y(m.seg[i + 1][1])); } g.stroke(); g.globalAlpha = 1; }); }
+  // campo de texto
+  function campo({id, rot, val, aoMudar = () => {}}) { if (url.has(id)) val = url.get(id); const e = el('input', {type: 'text', id, value: val, spellcheck: false, autocomplete: 'off'}), b = {el: e, v: val, set(v) { e.value = b.v = v; guarda(); aoMudar(v); }}; e.oninput = () => { b.v = e.value; guarda(); aoMudar(b.v); }; campos[id] = () => b.v;
+    alvo().append(el('div', {className: 'ctl largo'}, el('label', {htmlFor: id, textContent: rot}), e)); return b; }
+  const aviso = s => { const a = document.getElementById('aviso'); if (a.textContent !== s) a.textContent = s; };
+
   // ---- tempo: nunca reinicia; quadros longos são truncados
   function laco(passo) { let ant = 0; const q = z => { const dt = Math.min(.05, Math.max(0, (z - ant) / 1000)); ant = z; if (!pausado) passo(dt); telas.forEach(t => t.desenha()); requestAnimationFrame(q); };
     requestAnimationFrame(z => { ant = z; q(z); }); }
-  return {el, num, cor, pagina, barra, caixa, escolha, botoes, tela, txt, eixos, seta, laco, guarda, campos, url, tema};
+  return {el, num, cor, pagina, barra, caixa, escolha, botoes, tela, txt, eixos, seta, laco, paineis, graf, linhas, linha, medidor, pontos, mapa, mistura, campo, aviso, guarda, campos, url, tema};
 })();
