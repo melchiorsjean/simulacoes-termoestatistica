@@ -1,0 +1,1 @@
+o.set("e");ja.set(.1);ve.set(1);await z(200);for(let i=0;i<2600;i++)passo(.016);diz("C pelo tremor",Cm(),1,.12);for(let i=0;i<8&&!feitos();i++){for(let k=0;k<300;k++)passo(.016);await z(250)}diz("objetivo",feitos(),1);o.set("n");ja.set(.1);for(let i=0;i<2600;i++)passo(.016);diz("média",md(),90,3);diz("vaivém relativo",Math.sqrt(vr())/md(),Math.sqrt(.9/90)*.93,.012);await z(300)
