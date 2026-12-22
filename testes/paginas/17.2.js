@@ -1,0 +1,1 @@
+mu.set(-1);await z(1500);diz("meia ocupação",nS/M,.5,.05);mu.set(-1.2);for(let i=0;i<2500;i++)passo(.016);const v=m2/cnt-(m1/cnt)**2,q=th(-1.2);diz("Langmuir",m1/cnt/M,q,.004);diz("flutuação",v/(M*q*(1-q)),1,.12);T.set(.1);J.set(.3);mu.set(-1.75);await z(1500);mu.set(-1.45);for(let i=0;i<20&&!feitos();i++)await z(250);diz("objetivo",feitos(),1)
