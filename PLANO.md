@@ -124,6 +124,8 @@ O **Capítulo 12** (sistemas gerais) não tem página própria, de propósito. S
 
 ## 6. Ordem de construção
 
+As cinquenta páginas estão prontas. A tabela registra a ordem em que foram feitas.
+
 | Lote | Conteúdo | Páginas |
 |---|---|---|
 | 1. Piloto | 1.2, 4.1, 5.1, 9.1, 10.2 | 5 |

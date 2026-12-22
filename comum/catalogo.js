@@ -1,6 +1,6 @@
 /* Todas as páginas do kit. A página inicial, as molduras HTML e os testes saem daqui.
    Campos: código, arquivo, título, pergunta, seções do livro, motores (t m r n e), lote. */
-const PRONTAS = '1.1 1.2 2.1 2.2 3.1 3.2 3.3 4.1 4.2 4.3 4.4 5.1 5.2 6.1 6.2 6.3 7.1 7.2 8.1 8.2 9.1 9.2 9.3 9.4 10.1 10.2 11.1 13.1 13.2 14.1 15.1 15.2 15.3 16.1 16.2 16.3 16.4 16.5 17.1 17.2 18.1'.split(' ');
+const PRONTAS = '1.1 1.2 2.1 2.2 3.1 3.2 3.3 4.1 4.2 4.3 4.4 5.1 5.2 6.1 6.2 6.3 7.1 7.2 8.1 8.2 9.1 9.2 9.3 9.4 10.1 10.2 11.1 13.1 13.2 14.1 15.1 15.2 15.3 16.1 16.2 16.3 16.4 16.5 17.1 17.2 18.1 18.2 18.3 19.1 20.1 20.2 21.1 21.2 X.1 X.2'.split(' ');
 const PARTES = [
   ['energia', 'Energia, calor e equilíbrio', 'Capítulos 1 a 3', 'Um pedaço de matéria tem mais movimentos do que qualquer instrumento consegue seguir. A termodinâmica nasce de aceitar isso e perguntar o que ainda se pode dizer. A resposta é uma função, a entropia, e uma regra: retirado um obstáculo, o sistema vai para onde ela é máxima.'],
   ['processos', 'Processos, máquinas e potenciais', 'Capítulos 4 a 7', 'Saber onde o sistema termina não diz quanto trabalho se tira no caminho. Aqui se vê o custo da pressa, o limite de qualquer máquina e a mudança de variáveis que transforma a mesma lei em energia mínima, em potencial de Gibbs ou em uma igualdade entre áreas.'],

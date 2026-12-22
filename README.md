@@ -1,6 +1,6 @@
 # Simulações de termodinâmica e mecânica estatística
 
-Simulações interativas que acompanham o livro de Callen. Para usar no navegador: <https://melchiorsjean.github.io/simulacoes-termoestatistica/>. Para usar sem internet, baixe a pasta e abra `index.html` com dois cliques; não é preciso instalar nada. O plano das cinquenta páginas está em [`PLANO.md`](PLANO.md).
+Simulações interativas que acompanham o livro de Callen. Para usar no navegador: <https://melchiorsjean.github.io/simulacoes-termoestatistica/>. Para usar sem internet, baixe a pasta e abra `index.html` com dois cliques; não é preciso instalar nada. São cinquenta páginas; o que cada uma ensina está em [`PLANO.md`](PLANO.md).
 
 
 - `capNN/`: uma página por simulação (o `.html` é só a moldura; a física e o desenho estão no `.js`)
