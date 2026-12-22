@@ -1,0 +1,1 @@
+await z(200);let s=0;const Tq=T.v;for(let i=0;i<40000;i++){const f=(i+.5)*5e10*Tq/3000;s+=uf(f,Tq)*5e10*Tq/3000}diz("Stefan-Boltzmann",s*c0/4/(sig*Tq**4),1,.002);const a=corDe(1500).v,b=corDe(11000).v;diz("brasa vermelha, estrela azul",a[0]>a[2]&&b[2]>b[0],true);T.set(5772);await z(400);diz("objetivo",feitos(),1)
