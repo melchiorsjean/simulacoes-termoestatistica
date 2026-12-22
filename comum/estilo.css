@@ -21,6 +21,8 @@ button[aria-pressed=true]{border-color:var(--amarelo);color:var(--amarelo)}
 .ctl.curto{flex:0 1 auto;max-width:100%}
 .ctl label,.ctl .rot{display:flex;justify-content:space-between;gap:12px;font-size:.98rem}
 .ctl output{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctl.largo{flex:1 1 380px}
+input[type=text]{width:100%;font:inherit;font-size:1.1rem;color:var(--texto);background:var(--caixa);border:1px solid var(--borda);border-radius:8px;padding:6px 12px;min-height:40px}
 .botoes{display:flex;gap:8px;flex-wrap:wrap}
 label.caixa{display:flex;gap:9px;align-items:center;justify-content:flex-start;cursor:pointer;min-height:38px}
 label.caixa input{width:19px;height:19px;accent-color:var(--amarelo);flex:none}
@@ -44,3 +46,24 @@ table.reg th:first-child,table.reg td:first-child{text-align:left;padding-left:0
 .cartoes a{display:block;height:100%;padding:16px 18px;border:1px solid var(--borda);border-radius:12px;background:var(--caixa);color:inherit;text-decoration:none}
 .cartoes a:hover{border-color:var(--amarelo)}.cartoes b{display:block;font-size:1.15rem}.cartoes span{color:var(--fraco);font-size:.92rem}.cartoes i{display:block;margin-top:6px}
 @media(max-width:760px){.notas{grid-template-columns:1fr}main{padding:10px 12px 40px}h1{font-size:1.4rem}.pergunta{font-size:1.08rem}}
+.vizinhas{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--borda);margin-top:18px;padding-top:14px}.vizinhas a:last-child{text-align:right}
+.credito{color:var(--fraco);font-size:.9rem;margin:16px 0 0}
+/* página inicial */
+.inicio main{width:min(1000px,100%)}
+.inicio h1{font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.12;max-width:20ch;margin:26px 0 14px}
+.inicio .abre{font-size:1.22rem;max-width:62ch;margin:0 0 26px}
+.inicio h2{font-size:1.5rem;margin:52px 0 10px;line-height:1.25}
+.inicio p{max-width:68ch}
+.viva{border-block:1px solid var(--borda);padding:20px 0 22px}
+.viva .leg{display:flex;justify-content:space-between;gap:16px;margin-top:6px}
+.viva .leg b{font-variant-numeric:tabular-nums}
+.viva .acao{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;margin-top:8px}
+.viva .fala{min-height:3.1em;margin:12px 0 0;font-size:1.08rem}
+.passos{counter-reset:p;list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:16px 0 0}
+.passos li{counter-increment:p}.passos b{display:block;font-size:1.15rem;margin-bottom:2px}.passos b::before{content:counter(p) ". ";color:var(--amarelo)}
+.trilha{border-top:1px solid var(--borda);padding-top:26px;margin-top:44px;display:grid;grid-template-columns:minmax(230px,5fr) 8fr;gap:8px 44px}
+.trilha h2{margin:0 0 2px}.trilha .cap{color:var(--fraco);margin:0 0 10px}
+.trilha ul{list-style:none;margin:0;padding:0}.trilha li{padding:11px 0;border-bottom:1px solid var(--borda)}.trilha li:first-child{padding-top:4px}.trilha li:last-child{border:0}
+.trilha li a{font-size:1.1rem;text-decoration:none;color:var(--texto)}.trilha li a:hover{color:var(--amarelo)}.trilha li a::after{content:" →";color:var(--amarelo)}
+.trilha li span{display:block;color:var(--fraco);font-size:.95rem}
+@media(max-width:760px){.passos,.trilha{grid-template-columns:1fr}.inicio h2{margin-top:38px}}

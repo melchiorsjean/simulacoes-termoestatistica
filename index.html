@@ -1,15 +1,43 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Simulações de termodinâmica e mecânica estatística</title><link rel="stylesheet" href="comum/estilo.css"></head><body><main>
-<h1>Simulações de termodinâmica e mecânica estatística</h1>
-<p style="max-width:68ch">Cada página faz uma pergunta que se responde mexendo. A física é calculada enquanto você olha. Os números acompanham as seções do livro de Callen, <i>Termodinâmica e uma Introdução à Termoestatística</i>.</p>
-<ul class="cartoes">
-<li><a href="cap01/1.2-desenhe-o-caminho.html"><span>1.2 · Seções 1.7 e 1.8</span><b>Desenhe o caminho</b><i>O que muda, e o que não muda, quando se vai de A a B por caminhos diferentes?</i></a></li>
-<li><a href="cap04/4.1-depressa-ou-devagar.html"><span>4.1 · Seções 4.1 a 4.3</span><b>Depressa ou devagar</b><i>Comprimir e devolver o êmbolo ao lugar deixa o gás como estava?</i></a></li>
-<li><a href="cap05/5.1-a-curva-feita-de-tangentes.html"><span>5.1 · Seções 5.2 e 5.3</span><b>A curva feita de tangentes</b><i>Como trocar X pela inclinação P sem perder nada da curva original?</i></a></li>
-<li><a href="cap09/9.1-consertar-van-der-waals.html"><span>9.1 · Seção 9.4</span><b>Consertar van der Waals</b><i>A que pressão o vapor vira líquido, se a isoterma sobe onde deveria descer?</i></a></li>
-<li><a href="cap10/10.2-ising-ao-vivo.html"><span>10.2 · Seções 10.3, 10.5 e 10.6</span><b>Ising ao vivo</b><i>O que há de especial em T crítico, se cada spin só enxerga os seus quatro vizinhos?</i></a></li>
-</ul>
-<p style="color:var(--fraco)">Em cada página: barra de espaço pausa, F abre em tela cheia, e o endereço guarda a posição dos controles.</p>
-<p style="color:var(--fraco)">Material didático independente, sem vínculo com o autor do livro nem com a editora. <a href="https://github.com/melchiorsjean/simulacoes-termoestatistica">Código no GitHub</a>.</p>
-</main><script>try{if(localStorage.getItem('tema')==='claro')document.documentElement.dataset.tema='claro'}catch{}</script></body></html>
+<title>Simulações de termodinâmica e mecânica estatística</title>
+<meta name="description" content="Simulações interativas de termodinâmica e mecânica estatística, em português, para usar no navegador.">
+<link rel="stylesheet" href="comum/estilo.css"></head><body class="inicio"><main>
+<nav class="topo"><span></span><div><button type="button" id="tema">Tema claro</button></div></nav>
+<h1>Termodinâmica e mecânica estatística, para mexer</h1>
+<p class="abre">Seiscentas moléculas sob um êmbolo. Um ímã de 236 mil spins. Um ciclo que você desenha com o dedo. Cada página põe um sistema para funcionar, faz uma pergunta sobre ele e deixa os controles com você.</p>
+
+<section class="viva" aria-label="Demonstração">
+<div id="sim"></div>
+<div class="leg"><span style="color:var(--azul)">Andam juntos: <b id="e1"></b></span><span style="color:var(--laranja)">Andam em sentidos opostos: <b id="e2"></b></span></div>
+<input type="range" id="div" min="0" max="100" step="0.5" value="50" aria-label="Divisão da energia entre os dois movimentos">
+<div class="acao"><label class="caixa"><input type="checkbox" id="so"><span>Enxergar só o centro de massa</span></label></div>
+<p class="fala" id="fala" role="status"></p>
+</section>
+
+<h2>Como usar uma página</h2>
+<ol class="passos">
+<li><b>Preveja</b>Leia a pergunta e marque o que você acha que vai acontecer. Errar aqui é parte do método: a surpresa é o que fixa.</li>
+<li><b>Mexa</b>Mude um controle de cada vez. O sistema não reinicia, reage. De um lado estão as moléculas ou o êmbolo; do outro, o gráfico do mesmo estado.</li>
+<li><b>Confira</b>Só então abra a explicação. Alguns desafios são objetivos, e a página percebe quando você os cumpre.</li>
+</ol>
+<p>Não há nada gravado: a física é calculada enquanto você olha. Toda página diz também o que nela é aproximado.</p>
+
+<h2>Por onde começar</h2>
+<p><b>Se é o seu primeiro contato,</b> comece por <a href="cap01/1.2-desenhe-o-caminho.html">Desenhe o caminho</a>, que separa calor, trabalho e energia, e siga para <a href="cap04/4.1-depressa-ou-devagar.html">Depressa ou devagar</a>, em que a entropia aparece como o preço da pressa.</p>
+<p><b>Se você já estudou e quer ver o que as contas escondiam,</b> vá a <a href="cap05/5.1-a-curva-feita-de-tangentes.html">A curva feita de tangentes</a> ou a <a href="cap09/9.1-consertar-van-der-waals.html">Consertar van der Waals</a>.</p>
+<p><b>Se tem só cinco minutos,</b> abra <a href="cap10/10.2-ising-ao-vivo.html">Ising ao vivo</a> e leve a temperatura até o ponto crítico.</p>
+<p>As páginas seguem os capítulos de <i>Termodinâmica e uma Introdução à Termoestatística</i>, de H. B. Callen, mas funcionam com qualquer livro. <span id="quantas"></span></p>
+
+<div id="trilhas"></div>
+
+<h2>Para quem dá aula</h2>
+<p>O endereço de cada página guarda a posição dos controles. Prepare a situação, copie o endereço e envie: a simulação abre naquele ponto. Há tema claro para projetor, tela cheia (tecla F) e pausa (barra de espaço). Para usar sem internet, <a href="https://github.com/melchiorsjean/simulacoes-termoestatistica/archive/refs/heads/master.zip">baixe tudo</a> e abra <code>index.html</code>.</p>
+
+<h2>Dá para confiar?</h2>
+<p>Cada página é testada contra um resultado exato, um limite conhecido ou um exemplo resolvido, e os testes estão no <a href="https://github.com/melchiorsjean/simulacoes-termoestatistica">repositório</a>. Ainda assim, um erro pode ter escapado. Se achar algum, <a href="https://github.com/melchiorsjean/simulacoes-termoestatistica/issues">avise</a>.</p>
+
+<h2>Uso e autoria</h2>
+<p>Feito por Jean Michael Melchiors, com auxílio do Claude, da Anthropic. Pode usar, copiar, traduzir e adaptar, inclusive em aula, com duas condições: citar a autoria e distribuir de graça, nos mesmos termos em que recebeu. Uso em material pago não é permitido. É o que diz a licença <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>, que vale para os textos, as imagens e o código.</p>
+<p class="credito">Material independente, sem vínculo com o autor do livro nem com a editora.</p>
+</main><script src="comum/base.js"></script><script src="comum/catalogo.js"></script><script src="comum/inicio.js"></script></body></html>
