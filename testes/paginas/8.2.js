@@ -1,0 +1,1 @@
+k.set(.5);clica("Empurrar de uma vez");diz("adiabático",P(),(1/.7)**(5/3),.02);await z(4000);diz("isotérmico",P(),1/.7,.005);modo.set("aq");await z(100);clica("Dar um pulso de calor");diz("salto",T,1.4,.01);await z(5000);diz("cP",T,1+.6/2.5,.005);diz("P volta",P(),1,.005)
