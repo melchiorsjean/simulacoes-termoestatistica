@@ -17,7 +17,7 @@ const K = (() => {
   if (url.get('tema')) ini = url.get('tema') === 'claro' ? 'claro' : 'escuro';
   tema(ini);
   let agenda = 0;
-  function guarda() { clearTimeout(agenda); agenda = setTimeout(() => {
+  function guarda() { if (agenda) return; agenda = setTimeout(() => { agenda = 0;
     const p = new URLSearchParams(); for (const [k, f] of Object.entries(campos)) p.set(k, f());
     try { history.replaceState(null, '', '#' + p); } catch {} }, 250); }
 

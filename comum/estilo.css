@@ -18,7 +18,7 @@ button[aria-pressed=true]{border-color:var(--amarelo);color:var(--amarelo)}
 :focus-visible{outline:2px solid var(--amarelo);outline-offset:3px}
 .controles{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;margin:14px 0 4px}
 .ctl{flex:1 1 230px;min-width:0}
-.ctl.curto{flex:0 1 auto;max-width:100%}
+.ctl.curto{flex:0 1 auto;max-width:100%}.ctl select{max-width:100%}
 .ctl label,.ctl .rot{display:flex;justify-content:space-between;gap:12px;font-size:.98rem}
 .ctl output{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ctl.largo{flex:1 1 380px}
