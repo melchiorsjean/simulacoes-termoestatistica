@@ -1,0 +1,1 @@
+u1.set(25);await z(200);bt.click();await z(9000);diz("T iguais",T(k1.v,u),T(k2.v,UT-u),1);const us=[...Array(3000)].map((_,i)=>.5+29*i/2999);diz("é o máximo de S",us.reduce((a,b)=>tot(b)>tot(a)?b:a),u,.1);diz("S subiu",tot()>S0,true);diz("objetivo",feitos(),1)

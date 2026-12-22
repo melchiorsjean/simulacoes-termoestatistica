@@ -1,0 +1,1 @@
+vel.set(.03);clica("Abrir as membranas devagar");for(let i=0;i<60&&xa<2;i++)await z(500);diz("W = 2 ln 2",W,2*Math.LN2,.13);await foto("aberto");clica("Recomeçar");await z(300);clica("Retirar a parede de uma vez");await z(500);diz("livre W=0",W,0,1e-9);diz("S livre",S,2*Math.LN2,1e-9)

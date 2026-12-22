@@ -1,0 +1,1 @@
+curva.set('bar');solto=1e9;u=2+Math.SQRT2; await z(500); diz('objetivo da tangente dupla',feitos(),1); await foto('barriga'); curva.set('gas');some.set(true);solto=0; await z(7000); diz('tangentes juntadas',tang.size>25,true);

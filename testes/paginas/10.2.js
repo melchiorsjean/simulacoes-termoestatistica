@@ -1,0 +1,1 @@
+clica('Ir a T crítico');await z(800);await foto('critico');T.set(.8);R.s.fill(1);await z(2500);diz('Onsager a 0,8',m,Ising.onsager(.8*TC),.02);T.set(.9);R.s.fill(1);b.set(-.06);await z(1200);diz('objetivo da histerese',feitos(),1);b.set(-1);await z(3000);diz('inverteu',m<-.5,true);

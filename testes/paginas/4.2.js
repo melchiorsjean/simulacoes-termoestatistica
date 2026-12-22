@@ -1,0 +1,1 @@
+fr.set(1);bt.click();for(let i=0;i<60&&!acabou();i++)await z(500);diz("T final",a,Math.sqrt(18e4),1);diz("W",W,900-2*Math.sqrt(18e4),.6);diz("dS",S,0,2e-4);await z(300);diz("objetivo",feitos(),1);await foto("fim");clica("Recomeçar");fr.set(0);bt.click();for(let i=0;i<60&&!acabou();i++)await z(500);diz("sem máquina 450",a,450,1);diz("dS direto",S,Math.log(450*450/18e4),1e-3)

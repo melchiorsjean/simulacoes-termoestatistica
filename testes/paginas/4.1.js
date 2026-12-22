@@ -1,0 +1,1 @@
+vel.set(3); auto.set(false); alvo=L0; await z(1500); clica('Encostar no banho (volta a T₀)'); await z(3500); auto.set(true); for (let i=0;i<30&&!ciclos.length;i++) await z(500); diz('trabalho = ΔU',(g0.W-(g0.U()-Uref))/N,0,1e-9); diz('fez ciclo',ciclos.length>0,true); diz('entropia do ciclo rápido',ciclos.at(-1)?.dS>.3,true);

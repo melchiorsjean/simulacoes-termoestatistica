@@ -1,0 +1,1 @@
+T.set(.9);p.set(.5);await z(1500);p.set(sat.P*1.08);await z(2000);diz('vapor metaestável',ramo,'g');p.set(1.3);await z(2500);diz('desabou em líquido',ramo,'l');p.set(sat.P*.97);await z(1500);diz('líquido metaestável',ramo,'l');nuc.set(true);await z(6000);diz('com núcleos, evapora',ramo,'g');p.set(sat.P);await z(600);diz('dois objetivos',feitos(),2);
