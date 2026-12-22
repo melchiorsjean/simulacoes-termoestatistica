@@ -1,0 +1,1 @@
+diz("T3",Db(.02)/.02**3,4*Math.PI**4/5,.5);diz("clássico",Db(20),1,.001);diz("Debye em T=TD",Db(1),.9517,.001);await z(200);diz("chumbo a 300",3*R*Db(300/105),24.8,.15);cr.set("c");T.set(100);await z(300);diz("objetivo",feitos(),1);lg.set(true);await foto("log")
