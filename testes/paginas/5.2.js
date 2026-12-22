@@ -1,0 +1,1 @@
+clica("Soltar o êmbolo");await z(9000);diz("eq U fixo",px.v,.6,.01);diz("U fixa",u,3,1e-9);diz("S max",S(),S(.6),.001);clica("Voltar ao início");modo.set("s");clica("Soltar o êmbolo");await z(9000);diz("eq S fixo",px.v,.6,.01);diz("S fixa",S(),Si,1e-9);diz("U min",u,UdeS(.6),.001);diz("objetivo",feitos(),1)
